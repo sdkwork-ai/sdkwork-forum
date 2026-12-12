@@ -57,7 +57,12 @@ where
 pub fn forum_context_from_web_request(context: &WebRequestContext) -> Option<ForumRequestContext> {
     let principal = context.principal()?;
     let tenant_id = principal.tenant_id().parse().ok()?;
-    let organization_id = principal.organization_id().unwrap_or("0").parse().ok()?;
+    // Canonical numeric organization scope: string-plane enterprise ids
+    // (`iamorg-<uuid>`) project deterministically instead of failing the
+    // injector (which previously 401-ed every enterprise forum request).
+    let organization_id = sdkwork_utils_rust::organization_scope_id(principal.organization_id())
+        .and_then(|value| i64::try_from(value).ok())
+        .unwrap_or(0);
     let user_id = principal.user_id().parse().ok()?;
     Some(
         ForumRequestContext::new(tenant_id, organization_id, user_id)
