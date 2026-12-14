@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.oem.surface-config-set",
+  "oem": {
+    "key": "aidaxuesheng",
+    "domain": "aidaxuesheng.com",
+    "bindingSha256": "1ed5eb8694d07100d16fb4204431d9bc1963b50e56f7027ac1dcaddf1a272e53",
+    "bindingPath": "etc/oem/aidaxuesheng/oem.json"
+  },
+  "files": [
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.cloud.demo.env",
+      "format": "vite",
+      "profileId": "cloud.demo",
+      "runtimeTarget": "browser",
+      "sha256": "49e1100a019ad51a733932bd3c1f785fb34bf6f82ea7ab8a2fd2d69de00f6b2e",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.cloud.development.env",
+      "format": "vite",
+      "profileId": "cloud.development",
+      "runtimeTarget": "browser",
+      "sha256": "9757b63d6b2ad779a82936d60897e63c81ffb78cc9db446a3b2b59425866ab20",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.cloud.production.env",
+      "format": "vite",
+      "profileId": "cloud.production",
+      "runtimeTarget": "browser",
+      "sha256": "b94d723df70f013385c81dec051a0dbbff29e07a609798545b20ee05f6b3f7db",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.cloud.staging.env",
+      "format": "vite",
+      "profileId": "cloud.staging",
+      "runtimeTarget": "browser",
+      "sha256": "e2010f79772c911e07693db1ec1fcc38e3ae38fd8dc5a47b442021892dbdd238",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.cloud.test.env",
+      "format": "vite",
+      "profileId": "cloud.test",
+      "runtimeTarget": "browser",
+      "sha256": "00832da683fe882cbbd5492f9d8ec07c20926e4b676cf0eb88540bd3671971f5",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.standalone.demo.env",
+      "format": "vite",
+      "profileId": "standalone.demo",
+      "runtimeTarget": "browser",
+      "sha256": "bbb3eada9e21d92033b782cd81a6eda55e34b38323f8928b96bb670da7c56999",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.standalone.development.env",
+      "format": "vite",
+      "profileId": "standalone.development",
+      "runtimeTarget": "browser",
+      "sha256": "51b4e32dab81a9c7dfef9d3b53a021f12856e3c03afe8af25b309e63634a7b7a",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.standalone.production.env",
+      "format": "vite",
+      "profileId": "standalone.production",
+      "runtimeTarget": "browser",
+      "sha256": "8c2e99bb0e75e0a9fcface164e2e4f6c6e1ac6aaa7b46c63e2e5a25e2f492d7e",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.standalone.staging.env",
+      "format": "vite",
+      "profileId": "standalone.staging",
+      "runtimeTarget": "browser",
+      "sha256": "6be37ac58219839a816f3f1f5af6d05053ead4779bc96d42abf69e387ce855dc",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-h5.standalone.test.env",
+      "format": "vite",
+      "profileId": "standalone.test",
+      "runtimeTarget": "browser",
+      "sha256": "236bf31e3f7a767ee557927b1536b6ea05ce9547ac567a9f1cf5200e57c72fd1",
+      "surfaceId": "sdkwork-forum-h5"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.cloud.demo.env",
+      "format": "vite",
+      "profileId": "cloud.demo",
+      "runtimeTarget": "browser",
+      "sha256": "4fc96dbcbfdb338978a79fa9ce25e21495e91809a884fb76e4301c87c5b0b235",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.cloud.development.env",
+      "format": "vite",
+      "profileId": "cloud.development",
+      "runtimeTarget": "browser",
+      "sha256": "dc9d7d4df568c57f8eefb39cc0f4e72ab8d70a63c6337be7fb286dfa1da7999f",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.cloud.production.env",
+      "format": "vite",
+      "profileId": "cloud.production",
+      "runtimeTarget": "browser",
+      "sha256": "18927fd6790d93bad61b82e2534a0dda90fbc97878443c3198fb86d13d56b023",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.cloud.staging.env",
+      "format": "vite",
+      "profileId": "cloud.staging",
+      "runtimeTarget": "browser",
+      "sha256": "79a645b29415f7b00cd6505e1d6fd33cd350e3a67eb7eccf413d00cae0e36122",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.cloud.test.env",
+      "format": "vite",
+      "profileId": "cloud.test",
+      "runtimeTarget": "browser",
+      "sha256": "84dc906881c13c6c5d7df647ab599f1d80ed810dc712f1d1374914e80b43125e",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.standalone.demo.env",
+      "format": "vite",
+      "profileId": "standalone.demo",
+      "runtimeTarget": "browser",
+      "sha256": "398b2a1a93f59b9619e0c97e0034c13576254d99f6b0e5c305a0a6a65402b5d7",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.standalone.development.env",
+      "format": "vite",
+      "profileId": "standalone.development",
+      "runtimeTarget": "browser",
+      "sha256": "846fda6cea06d2f8fee73d3fd1c3036f56652dd60e5339df3f5460ef8f177bb4",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.standalone.production.env",
+      "format": "vite",
+      "profileId": "standalone.production",
+      "runtimeTarget": "browser",
+      "sha256": "82e563c3641fc8fcef61853f06f924e901274492ed9b628eb1e1e969258c36d2",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.standalone.staging.env",
+      "format": "vite",
+      "profileId": "standalone.staging",
+      "runtimeTarget": "browser",
+      "sha256": "8a6a020ddd3c326a45a40945c94bb5a54f9c482a35b432b0aead055e2136e9fa",
+      "surfaceId": "sdkwork-forum-pc"
+    },
+    {
+      "file": "aidaxuesheng.com.sdkwork-forum-pc.standalone.test.env",
+      "format": "vite",
+      "profileId": "standalone.test",
+      "runtimeTarget": "browser",
+      "sha256": "4c5b847a76b3681edc50db94b259b900f0821d6763f132ac15ba64835aa41379",
+      "surfaceId": "sdkwork-forum-pc"
+    }
+  ]
+}
