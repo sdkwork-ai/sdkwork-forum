@@ -10,7 +10,7 @@
 //! | Need | Drive API |
 //! | --- | --- |
 //! | tenant-scoped active node read | `DriveUploaderStore::find_active_node` (`SqlUploaderStore`) |
-//! | active-space precondition | `DriveUploaderStore::find_active_space` (`SqlUploaderStore`) |
+//! | active-space precondition | `DriveUploaderStore::find_space` + `lifecycle_status == "active"` (`SqlUploaderStore`) |
 //! | effective ACL for the caller | `SqlDrivePermissionService::resolve_effective_node_access` |
 //! | grant TTL bounds 30..=300 s | the Drive download-grant route's window |
 //! | download-token signature + URL | `build_download_token` + Drive's canonical token path |
@@ -143,10 +143,11 @@ impl InProcessForumDrivePort {
     ) -> Result<(), String> {
         let fetched = block_on_db(
             self.uploader_store()
-                .find_active_space(tenant_id, &node.space_id),
+                .find_space(tenant_id, &node.space_id),
         )?;
         fetched
             .map_err(map_drive_error)?
+            .filter(|space| space.lifecycle_status == "active")
             .map(|_| ())
             .ok_or_else(|| format!("drive space {} was not found", node.space_id))
     }
