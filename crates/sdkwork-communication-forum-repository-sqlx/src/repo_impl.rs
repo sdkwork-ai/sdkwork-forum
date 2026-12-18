@@ -605,7 +605,7 @@ impl ForumRepository for SqlxForumRepository {
                    AND deleted_at IS NULL
                    AND ($2::bigint IS NULL OR space_id = $2)
                    AND ($3::bigint IS NULL OR parent_id = $3)
-                   AND (organization_id = $4 OR organization_id = 0 OR $4 = 0)
+                   AND organization_id = $4
                  ORDER BY sort_order ASC",
             )
             .bind(tenant_id)
@@ -635,7 +635,7 @@ impl ForumRepository for SqlxForumRepository {
                    AND deleted_at IS NULL
                    AND ($2::bigint IS NULL OR space_id = $2)
                    AND ($3::text IS NULL OR node_type = $3)
-                   AND (organization_id = $4 OR organization_id = 0 OR $4 = 0)
+                   AND organization_id = $4
                  ORDER BY sort_order ASC, id ASC
                  LIMIT $5 OFFSET $6",
             )
@@ -678,7 +678,7 @@ impl ForumRepository for SqlxForumRepository {
                    AND deleted_at IS NULL
                    AND ($2::bigint IS NULL OR board_id = $2)
                    AND ($3::text IS NULL OR moderation_status = $3)
-                   AND (organization_id = $4 OR organization_id = 0 OR $4 = 0)
+                   AND organization_id = $4
                  ORDER BY last_activity_at DESC
                  LIMIT $5 OFFSET $6",
             )
@@ -714,7 +714,7 @@ impl ForumRepository for SqlxForumRepository {
 
         let space_id: i64 = run_db!(async {
             sqlx::query_scalar(
-                "SELECT space_id FROM forum_node WHERE id = $1 AND tenant_id = $2 AND node_type = 'board' AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)"
+                "SELECT space_id FROM forum_node WHERE id = $1 AND tenant_id = $2 AND node_type = 'board' AND deleted_at IS NULL AND organization_id = $3"
             )
             .bind(command.board_id)
             .bind(tenant_id)
@@ -777,7 +777,7 @@ impl ForumRepository for SqlxForumRepository {
         let tenant_id = ctx.tenant_id_value();
         let row = run_db!(async {
             sqlx::query(
-                "SELECT * FROM forum_topic WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)",
+                "SELECT * FROM forum_topic WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL AND organization_id = $3",
             )
             .bind(topic_id)
             .bind(tenant_id)
@@ -805,7 +805,7 @@ impl ForumRepository for SqlxForumRepository {
                    AND slug = $2
                    AND deleted_at IS NULL
                    AND ($3::bigint IS NULL OR board_id = $3)
-                   AND (organization_id = $4 OR organization_id = 0 OR $4 = 0)",
+                   AND organization_id = $4",
             )
             .bind(tenant_id)
             .bind(&command.slug)
@@ -840,7 +840,7 @@ impl ForumRepository for SqlxForumRepository {
                      body_excerpt = COALESCE($7, body_excerpt),
                      version = version + 1,
                      updated_at = NOW()
-                 WHERE id = $4 AND tenant_id = $5 AND deleted_at IS NULL AND (organization_id = $8 OR $8 = 0)
+                 WHERE id = $4 AND tenant_id = $5 AND deleted_at IS NULL AND organization_id = $8
                  RETURNING *",
             )
             .bind(command.title.as_deref())
@@ -874,7 +874,7 @@ impl ForumRepository for SqlxForumRepository {
             sqlx::query(
                 "UPDATE forum_topic
                  SET deleted_at = NOW(), deleted_by = $1, status = 'deleted'
-                 WHERE id = $2 AND tenant_id = $3 AND deleted_at IS NULL AND (organization_id = $4 OR $4 = 0)
+                 WHERE id = $2 AND tenant_id = $3 AND deleted_at IS NULL AND organization_id = $4
                  RETURNING id, uuid",
             )
             .bind(user_id)
@@ -942,7 +942,7 @@ impl ForumRepository for SqlxForumRepository {
 
         let board_id: i64 = run_db!(async {
             sqlx::query_scalar(
-                "SELECT board_id FROM forum_topic WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)"
+                "SELECT board_id FROM forum_topic WHERE id = $1 AND tenant_id = $2 AND deleted_at IS NULL AND organization_id = $3"
             )
             .bind(command.topic_id)
             .bind(tenant_id)
@@ -956,7 +956,7 @@ impl ForumRepository for SqlxForumRepository {
 
         let reply_no: i32 = run_db!(async {
             sqlx::query_scalar(
-                "SELECT COALESCE(MAX(reply_no), 0) + 1 FROM forum_topic_reply WHERE topic_id = $1 AND tenant_id = $2 AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)"
+                "SELECT COALESCE(MAX(reply_no), 0) + 1 FROM forum_topic_reply WHERE topic_id = $1 AND tenant_id = $2 AND organization_id = $3"
             )
             .bind(command.topic_id)
             .bind(tenant_id)
@@ -1705,7 +1705,7 @@ impl ForumRepository for SqlxForumRepository {
             run_db!(async {
                 sqlx::query(
                     "UPDATE forum_poll_option SET vote_count = vote_count + 1, updated_at = NOW()
-                     WHERE id = $1 AND poll_id = $2 AND tenant_id = $3 AND (organization_id = $4 OR $4 = 0)",
+                     WHERE id = $1 AND poll_id = $2 AND tenant_id = $3 AND organization_id = $4",
                 )
                 .bind(option_id)
                 .bind(command.poll_id)
@@ -1720,7 +1720,7 @@ impl ForumRepository for SqlxForumRepository {
         run_db!(async {
             sqlx::query(
                 "UPDATE forum_poll SET total_vote_count = total_vote_count + $1, updated_at = NOW()
-                 WHERE id = $2 AND tenant_id = $3 AND (organization_id = $4 OR $4 = 0)",
+                 WHERE id = $2 AND tenant_id = $3 AND organization_id = $4",
             )
             .bind(command.option_ids.len() as i64)
             .bind(command.poll_id)
@@ -1906,7 +1906,7 @@ impl ForumRepository for SqlxForumRepository {
                 "UPDATE forum_topic
                  SET pinned_at = CASE WHEN pinned_at IS NULL THEN NOW() ELSE NULL END,
                      updated_at = NOW()
-                 WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR $3 = 0)
+                 WHERE id = $1 AND tenant_id = $2 AND organization_id = $3
                  RETURNING id, uuid",
             )
             .bind(command.topic_id)
@@ -1937,7 +1937,7 @@ impl ForumRepository for SqlxForumRepository {
             sqlx::query(
                 "UPDATE forum_topic
                  SET pinned_at = NULL, updated_at = NOW()
-                 WHERE id = $1 AND tenant_id = $2 AND pinned_at IS NOT NULL AND (organization_id = $3 OR $3 = 0)
+                 WHERE id = $1 AND tenant_id = $2 AND pinned_at IS NOT NULL AND organization_id = $3
                  RETURNING id, uuid",
             )
             .bind(command.topic_id)
@@ -1969,7 +1969,7 @@ impl ForumRepository for SqlxForumRepository {
                 "UPDATE forum_topic
                  SET featured_at = CASE WHEN featured_at IS NULL THEN NOW() ELSE NULL END,
                      updated_at = NOW()
-                 WHERE id = $1 AND tenant_id = $2 AND (organization_id = $3 OR $3 = 0)
+                 WHERE id = $1 AND tenant_id = $2 AND organization_id = $3
                  RETURNING id, uuid",
             )
             .bind(command.topic_id)
@@ -2000,7 +2000,7 @@ impl ForumRepository for SqlxForumRepository {
             sqlx::query(
                 "UPDATE forum_topic
                  SET featured_at = NULL, updated_at = NOW()
-                 WHERE id = $1 AND tenant_id = $2 AND featured_at IS NOT NULL AND (organization_id = $3 OR $3 = 0)
+                 WHERE id = $1 AND tenant_id = $2 AND featured_at IS NOT NULL AND organization_id = $3
                  RETURNING id, uuid",
             )
             .bind(command.topic_id)
@@ -2034,7 +2034,7 @@ impl ForumRepository for SqlxForumRepository {
                  SET locked_at = CASE WHEN locked_at IS NULL THEN NOW() ELSE NULL END,
                      locked_by = CASE WHEN locked_at IS NULL THEN $2 ELSE NULL END,
                      updated_at = NOW()
-                 WHERE id = $1 AND tenant_id = $3 AND (organization_id = $4 OR $4 = 0)
+                 WHERE id = $1 AND tenant_id = $3 AND organization_id = $4
                  RETURNING id, uuid",
             )
             .bind(command.topic_id)
@@ -2066,7 +2066,7 @@ impl ForumRepository for SqlxForumRepository {
             sqlx::query(
                 "UPDATE forum_topic
                  SET locked_at = NULL, locked_by = NULL, updated_at = NOW()
-                 WHERE id = $1 AND tenant_id = $2 AND locked_at IS NOT NULL AND (organization_id = $3 OR $3 = 0)
+                 WHERE id = $1 AND tenant_id = $2 AND locked_at IS NOT NULL AND organization_id = $3
                  RETURNING id, uuid",
             )
             .bind(command.topic_id)
@@ -2097,7 +2097,7 @@ impl ForumRepository for SqlxForumRepository {
             sqlx::query(
                 "UPDATE forum_topic
                  SET board_id = $1, updated_at = NOW()
-                 WHERE id = $2 AND tenant_id = $3 AND (organization_id = $4 OR $4 = 0)
+                 WHERE id = $2 AND tenant_id = $3 AND organization_id = $4
                  RETURNING id, uuid",
             )
             .bind(command.target_board_id)
@@ -2187,7 +2187,7 @@ impl ForumRepository for SqlxForumRepository {
 
         let row = run_db!(async {
             sqlx::query(
-                "UPDATE forum_node SET path = $1 WHERE id = $2 AND tenant_id = $3 AND (organization_id = $4 OR $4 = 0) RETURNING *",
+                "UPDATE forum_node SET path = $1 WHERE id = $2 AND tenant_id = $3 AND organization_id = $4 RETURNING *",
             )
             .bind(&new_path)
             .bind(node_id)
@@ -2246,7 +2246,7 @@ impl ForumRepository for SqlxForumRepository {
                          level_no = $6,
                          version = version + 1,
                          updated_at = NOW()
-                     WHERE id = $7 AND tenant_id = $8 AND deleted_at IS NULL AND (organization_id = $9 OR $9 = 0)
+                     WHERE id = $7 AND tenant_id = $8 AND deleted_at IS NULL AND organization_id = $9
                      RETURNING *",
                 )
                 .bind(command.name.as_deref())
@@ -2278,7 +2278,7 @@ impl ForumRepository for SqlxForumRepository {
                      sort_order = COALESCE($3, sort_order),
                      version = version + 1,
                      updated_at = NOW()
-                 WHERE id = $4 AND tenant_id = $5 AND deleted_at IS NULL AND (organization_id = $6 OR $6 = 0)
+                 WHERE id = $4 AND tenant_id = $5 AND deleted_at IS NULL AND organization_id = $6
                  RETURNING *",
             )
             .bind(command.name.as_deref())
@@ -2310,7 +2310,7 @@ impl ForumRepository for SqlxForumRepository {
             sqlx::query(
                 "UPDATE forum_node
                  SET status = 'archived', deleted_at = NOW(), deleted_by = $1, updated_at = NOW()
-                 WHERE id = $2 AND tenant_id = $3 AND deleted_at IS NULL AND (organization_id = $4 OR $4 = 0)
+                 WHERE id = $2 AND tenant_id = $3 AND deleted_at IS NULL AND organization_id = $4
                  RETURNING id, uuid",
             )
             .bind(user_id)
@@ -2524,7 +2524,7 @@ impl ForumRepository for SqlxForumRepository {
                  SET expires_at = COALESCE($1::timestamptz, expires_at),
                      version = version + 1,
                      updated_at = NOW()
-                 WHERE id = $2 AND tenant_id = $3 AND deleted_at IS NULL AND (organization_id = $4 OR $4 = 0)
+                 WHERE id = $2 AND tenant_id = $3 AND deleted_at IS NULL AND organization_id = $4
                  RETURNING *",
             )
             .bind(command.expires_at.as_deref())
@@ -3126,7 +3126,7 @@ impl ForumRepository for SqlxForumRepository {
                      visibility = COALESCE($3, visibility),
                      version = version + 1,
                      updated_at = NOW()
-                 WHERE id = $4 AND tenant_id = $5 AND (organization_id = $6 OR $6 = 0)
+                 WHERE id = $4 AND tenant_id = $5 AND organization_id = $6
                  RETURNING *",
             )
             .bind(command.name.as_deref())
@@ -3238,7 +3238,7 @@ impl ForumRepository for SqlxForumRepository {
                      delivery_channels = COALESCE($2, delivery_channels),
                      version = version + 1,
                      updated_at = NOW()
-                 WHERE id = $3 AND tenant_id = $4 AND status = 'active' AND (organization_id = $5 OR $5 = 0)
+                 WHERE id = $3 AND tenant_id = $4 AND status = 'active' AND organization_id = $5
                  RETURNING *",
             )
             .bind(command.notify_level.as_deref())
