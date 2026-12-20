@@ -41,7 +41,7 @@ fn parse_kv_access_token(raw: &str) -> Option<AccessClaims> {
         let value = parts.next()?.trim();
         match key {
             "tenant_id" => tenant_id = value.parse().ok(),
-            "organization_id" => organization_id = value.parse().ok(),
+            "organization_id" => organization_id = parse_organization_scope(value),
             "user_id" | "sub" => user_id = value.parse().ok(),
             _ => {}
         }
@@ -60,7 +60,11 @@ fn parse_jwt_access_token(raw: &str) -> Option<AccessClaims> {
     let claims: Value = serde_json::from_slice(&decoded).ok()?;
 
     let tenant_id = claim_i64(&claims, &["tenant_id", "tenantId"])?;
-    let organization_id = claim_i64(&claims, &["organization_id", "organizationId"]).unwrap_or(0);
+    let organization_id = claim_organization_scope_id(
+        &claims,
+        &["organization_id", "organizationId"],
+    )
+    .unwrap_or(0);
     let user_id = claim_i64(&claims, &["user_id", "userId", "sub"])?;
 
     Some(AccessClaims {
@@ -81,6 +85,40 @@ fn claim_i64(value: &Value, keys: &[&str]) -> Option<i64> {
         if let Some(text) = value.get(*key).and_then(Value::as_str) {
             if let Ok(number) = text.parse::<i64>() {
                 return Some(number);
+            }
+        }
+    }
+    None
+}
+
+/// Organization claims may carry the string-plane IAM subject
+/// (`iamorg-<uuid>`). Project it onto the numeric forum scope instead of
+/// dropping it to the tenant sentinel `0`.
+fn parse_organization_scope(raw: &str) -> Option<i64> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    if let Ok(parsed) = trimmed.parse::<i64>() {
+        return (parsed >= 0).then_some(parsed);
+    }
+    sdkwork_utils_rust::organization_scope_id(Some(trimmed))
+        .and_then(|value| i64::try_from(value).ok())
+}
+
+fn claim_organization_scope_id(value: &Value, keys: &[&str]) -> Option<i64> {
+    for key in keys {
+        let Some(raw) = value.get(*key) else {
+            continue;
+        };
+        if let Some(number) = raw.as_i64() {
+            if number >= 0 {
+                return Some(number);
+            }
+        }
+        if let Some(text) = raw.as_str() {
+            if let Some(scope) = parse_organization_scope(text) {
+                return Some(scope);
             }
         }
     }
@@ -113,5 +151,17 @@ mod tests {
         assert_eq!(claims.tenant_id, 100_001);
         assert_eq!(claims.organization_id, 0);
         assert_eq!(claims.user_id, 1);
+    }
+
+    #[test]
+    fn string_plane_organization_claims_project_to_the_numeric_scope() {
+        let organization = "iamorg-500e6f87-aca2-4731-b4e3-087f9ecb0249";
+        assert_eq!(parse_organization_scope(organization), Some(2904049576270590581));
+        assert_eq!(parse_organization_scope("0"), Some(0));
+        assert_eq!(parse_organization_scope("200001"), Some(200001));
+        let claims =
+            parse_access_token(&format!("tenant_id=100001;organization_id={organization};user_id=1"))
+                .expect("claims");
+        assert_eq!(claims.organization_id, 2904049576270590581);
     }
 }
