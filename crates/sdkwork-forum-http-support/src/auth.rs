@@ -41,7 +41,12 @@ fn parse_kv_access_token(raw: &str) -> Option<AccessClaims> {
         let value = parts.next()?.trim();
         match key {
             "tenant_id" => tenant_id = value.parse().ok(),
-            "organization_id" => organization_id = parse_organization_scope(value),
+            "organization_id" => {
+                let Some(scope) = parse_organization_scope(value) else {
+                    return None;
+                };
+                organization_id = Some(scope);
+            }
             "user_id" | "sub" => user_id = value.parse().ok(),
             _ => {}
         }
@@ -60,11 +65,14 @@ fn parse_jwt_access_token(raw: &str) -> Option<AccessClaims> {
     let claims: Value = serde_json::from_slice(&decoded).ok()?;
 
     let tenant_id = claim_i64(&claims, &["tenant_id", "tenantId"])?;
-    let organization_id = claim_organization_scope_id(
+    let organization_id = match claim_organization_scope_id(
         &claims,
         &["organization_id", "organizationId"],
-    )
-    .unwrap_or(0);
+    ) {
+        Ok(Some(scope)) => scope,
+        Ok(None) => 0,
+        Err(()) => return None,
+    };
     let user_id = claim_i64(&claims, &["user_id", "userId", "sub"])?;
 
     Some(AccessClaims {
@@ -106,23 +114,26 @@ fn parse_organization_scope(raw: &str) -> Option<i64> {
         .and_then(|value| i64::try_from(value).ok())
 }
 
-fn claim_organization_scope_id(value: &Value, keys: &[&str]) -> Option<i64> {
+fn claim_organization_scope_id(value: &Value, keys: &[&str]) -> Result<Option<i64>, ()> {
     for key in keys {
         let Some(raw) = value.get(*key) else {
             continue;
         };
         if let Some(number) = raw.as_i64() {
             if number >= 0 {
-                return Some(number);
+                return Ok(Some(number));
             }
+            return Err(());
         }
         if let Some(text) = raw.as_str() {
-            if let Some(scope) = parse_organization_scope(text) {
-                return Some(scope);
+            if text.trim().is_empty() {
+                continue;
             }
+            return parse_organization_scope(text).map(Some).ok_or(());
         }
+        return Err(());
     }
-    None
+    Ok(None)
 }
 
 fn base64_decode(input: &str) -> Option<Vec<u8>> {
