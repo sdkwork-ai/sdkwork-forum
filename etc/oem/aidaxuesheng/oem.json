@@ -75,12 +75,12 @@
   },
   "surfaces": {
     "sdkwork-forum-h5": {
-      "deployApplicationId": "390908578648559616",
-      "deployApplicationUuid": "69dcc831-7ea1-446d-84b6-79ebee9e5e4e"
+      "deployApplicationId": "396339821259264000",
+      "deployApplicationUuid": "71e8ee74-6b1e-4c88-8123-87af3428cebf"
     },
     "sdkwork-forum-pc": {
-      "deployApplicationId": "390908580246589440",
-      "deployApplicationUuid": "47121906-446e-4905-a1fe-f15f0ba8fd3f"
+      "deployApplicationId": "396340130593378304",
+      "deployApplicationUuid": "717f77a0-58a7-4d91-82ae-f41ad7c6c423"
     }
   },
   "tokens": {
@@ -90,7 +90,7 @@
     "ownershipScope": "TENANT"
   },
   "repository": {
-    "deployApplicationId": "390908578644365312",
-    "deployApplicationUuid": "1e84e6e0-b2f1-4313-b2b4-581b2d8eb8d0"
+    "deployApplicationId": "396339821259264001",
+    "deployApplicationUuid": "94fc88db-983b-468c-8f41-9870b554eef9"
   }
 }
