@@ -111,8 +111,6 @@ if (db) {
     "forum_moderation_policy",
     "forum_sanction",
     "forum_appeal",
-    "forum_feed_item",
-    "forum_public_topic_projection",
     "forum_topic_stats",
     "forum_board_stats",
     "forum_member_stats",

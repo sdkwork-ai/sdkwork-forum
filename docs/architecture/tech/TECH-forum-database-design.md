@@ -47,7 +47,7 @@ Moderation:
 - `forum_report`, `forum_moderation_queue_item`, `forum_moderation_case`, `forum_moderation_decision`, `forum_moderation_policy`, `forum_sanction`, `forum_appeal`.
 
 Projection:
-- `forum_feed_item`, `forum_public_topic_projection`, `forum_topic_stats`, `forum_board_stats`, `forum_member_stats`, `forum_search_document`.
+- `forum_topic_stats`, `forum_board_stats`, `forum_member_stats`, `forum_search_document`.
 
 Integration:
 - `forum_outbox_event`, `forum_inbox_event`, `forum_idempotency_record`.
@@ -56,7 +56,7 @@ Integration:
 
 - Board topic list: `forum_topic(tenant_id, board_id, moderation_status, last_activity_at, id)`.
 - Topic replies: `forum_topic_reply(tenant_id, topic_id, moderation_status, created_at, id)`.
-- Public Open API list: `forum_public_topic_projection(tenant_id, site_slug, status, updated_at, id)`.
+- Public Open API list: projects visible topics from `forum_topic` / `forum_node` and the public read path; no separate public-projection table is provisioned.
 - Moderation queue: `forum_moderation_queue_item(tenant_id, queue_status, severity, due_at, id)`.
 - Search staging: `forum_search_document(tenant_id, index_status, updated_at, id)`.
 - Outbox polling: `forum_outbox_event(status, next_attempt_at, id)`.

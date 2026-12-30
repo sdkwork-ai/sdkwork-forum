@@ -36,7 +36,6 @@ const requiredTables = [
   "forum_report", "forum_moderation_queue_item", "forum_moderation_case",
   "forum_moderation_decision", "forum_moderation_policy",
   "forum_sanction", "forum_appeal",
-  "forum_feed_item", "forum_public_topic_projection",
   "forum_topic_stats", "forum_board_stats", "forum_member_stats",
   "forum_search_document",
   "forum_outbox_event", "forum_inbox_event", "forum_idempotency_record",

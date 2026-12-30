@@ -892,54 +892,6 @@ tables:
     lifecycle: "Retain appeal history for audit."
     implementation_todo: "[SERVICE] One active appeal validation logic ready. [REPO] Enforce one active appeal per sanction/case requires repository unique constraint. [IMPLEMENTED] check_active_appeal() in repository."
 
-  - name: forum_feed_item
-    group: projection
-    profile: tenant_entity
-    owner: forum.projection
-    description: "Derived feed item for home, board, tag, and member feeds."
-    columns:
-      - { name: feed_type, type: string(32), required: true, description: "home, board, tag, member." }
-      - { name: feed_owner_id, type: string(128), required: false, description: "Board/tag/member id depending on feed type." }
-      - { name: topic_id, type: int64, required: true, references: forum_topic.id, description: "Projected topic." }
-      - { name: reply_id, type: int64, required: false, references: forum_topic_reply.id, description: "Projected latest reply." }
-      - { name: rank_score, type: decimal(18,6), required: true, description: "Feed ranking score." }
-      - { name: activity_at, type: instant, required: true, description: "Activity timestamp." }
-      - { name: projection_version, type: int64, required: true, description: "Projection build version." }
-    constraints:
-      - { name: uk_forum_feed_item_scope_topic, type: unique, columns: [tenant_id, feed_type, feed_owner_id, topic_id] }
-      - { name: uk_forum_feed_item_uuid, type: unique, columns: [uuid] }
-    indexes:
-      - { name: idx_forum_feed_item_tenant_scope_rank, columns: [tenant_id, feed_type, feed_owner_id, status, rank_score, id] }
-      - { name: idx_forum_feed_item_tenant_activity, columns: [tenant_id, activity_at, id] }
-    lifecycle: "Rebuildable projection; old rows may be replaced by projection version."
-    implementation_todo: "[SERVICE] Projection rebuild command validated. [REPO] Rebuild from topic/reply events requires repository event query. [IMPLEMENTED] get_topic_stats() and get_board_stats() in repository."
-
-  - name: forum_public_topic_projection
-    group: projection
-    profile: tenant_entity
-    owner: forum.projection
-    description: "Public read projection for Open API."
-    columns:
-      - { name: site_slug, type: string(120), required: true, description: "Public site slug." }
-      - { name: topic_id, type: int64, required: true, references: forum_topic.id, description: "Source topic." }
-      - { name: board_id, type: int64, required: true, references: forum_node.id, description: "Source board." }
-      - { name: topic_slug, type: string(180), required: false, description: "Public topic slug." }
-      - { name: title, type: string(240), required: true, description: "Public title." }
-      - { name: excerpt, type: string(500), required: false, description: "Public excerpt." }
-      - { name: author_display_name, type: string(120), required: true, description: "Safe author display name." }
-      - { name: tag_slugs, type: json, required: true, schema: StringArray, description: "Public tag slugs." }
-      - { name: stats_json, type: json, required: true, schema: ForumPublicTopicStats, description: "Public stats." }
-      - { name: source_version, type: int64, required: true, description: "Source topic version." }
-      - { name: projected_at, type: instant, required: true, description: "Projection time." }
-    constraints:
-      - { name: uk_forum_public_topic_projection_site_topic, type: unique, columns: [tenant_id, site_slug, topic_id] }
-      - { name: uk_forum_public_topic_projection_uuid, type: unique, columns: [uuid] }
-    indexes:
-      - { name: idx_forum_public_topic_projection_site_updated, columns: [tenant_id, site_slug, status, updated_at, id] }
-      - { name: idx_forum_public_topic_projection_board_updated, columns: [tenant_id, site_slug, board_id, updated_at, id] }
-    lifecycle: "Rebuildable from visible topics only."
-    implementation_todo: "[SERVICE] Visibility validation enforced. [REPO] Strip private fields before projection writes requires repository field filtering. [IMPLEMENTED] get_topic_stats() in repository."
-
   - name: forum_topic_stats
     group: projection
     profile: tenant_entity
