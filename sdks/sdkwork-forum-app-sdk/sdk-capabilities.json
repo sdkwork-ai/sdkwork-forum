@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:64799009edbd839fbab5e285573fd35b2e7cab40bb4d06ac7554126596cf4325",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-forum-app-sdk",
+  "sdkName": "sdkwork-forum-app-sdk",
+  "title": "SDKWork Forum App API SDK",
+  "sdkOwner": "sdkwork-forum",
+  "apiAuthority": "sdkwork-forum-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/forum-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/forum-app-sdk",
+      "transportPackageName": "sdkwork-forum-app-sdk-generated-typescript",
+      "workspace": "sdkwork-forum-app-sdk-typescript",
+      "generatedOutput": "generated/server-openapi",
+      "generatedReadme": null,
+      "install": "npm install @sdkwork/forum-app-sdk",
+      "status": "declared",
+      "version": "0.1.0"
+    },
+    {
+      "language": "rust",
+      "packageName": "sdkwork-forum-app-sdk",
+      "transportPackageName": "sdkwork-forum-app-sdk-generated-typescript",
+      "workspace": "sdkwork-forum-app-sdk-rust",
+      "generatedOutput": "generated/server-openapi",
+      "generatedReadme": null,
+      "install": "cargo add sdkwork-forum-app-sdk",
+      "status": "declared",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "communication.bookmarks",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "bookmarks.create",
+          "callPath": "communication.bookmarks.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/forum/bookmarks",
+          "auth": "dual-token",
+          "summary": "Create or update a bookmark."
+        }
+      ]
+    },
+    {
+      "name": "communication.feed",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "feed.list",
+          "callPath": "communication.feed.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/forum/feed",
+          "auth": "dual-token",
+          "summary": "List personalized forum feed."
+        }
+      ]
+    },
+    {
+      "name": "communication.nodes.tree",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "nodes.tree.list",
+          "callPath": "communication.nodes.tree.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/forum/nodes/tree",
+          "auth": "dual-token",
+          "summary": "List forum node tree."
+        }
+      ]
+    },
+    {
+      "name": "communication.polls.votes",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "polls.votes.create",
+          "callPath": "communication.polls.votes.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/forum/polls/{pollId}/votes",
+          "auth": "dual-token",
+          "summary": "Vote in a poll."
+        }
+      ]
+    },
+    {
+      "name": "communication.questions.acceptedReply",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "questions.acceptedReply.update",
+          "callPath": "communication.questions.acceptedReply.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/forum/questions/{topicId}/accepted_reply",
+          "auth": "dual-token",
+          "summary": "Accept a reply for a question topic."
+        },
+        {
+          "operationId": "questions.acceptedReply.delete",
+          "callPath": "communication.questions.acceptedReply.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/forum/questions/{topicId}/accepted_reply",
+          "auth": "dual-token",
+          "summary": "Clear accepted reply for a question topic."
+        }
+      ]
+    },
+    {
+      "name": "communication.reactions",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "reactions.create",
+          "callPath": "communication.reactions.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/forum/reactions",
+          "auth": "dual-token",
+          "summary": "Create or replace a reaction."
+        }
+      ]
+    },
+    {
+      "name": "communication.readState.topics",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "readState.topics.update",
+          "callPath": "communication.readState.topics.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/forum/read_state/topics/{topicId}",
+          "auth": "dual-token",
+          "summary": "Mark topic read state."
+        }
+      ]
+    },
+    {
+      "name": "communication.replies",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "replies.update",
+          "callPath": "communication.replies.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/forum/replies/{replyId}",
+          "auth": "dual-token",
+          "summary": "Update reply."
+        },
+        {
+          "operationId": "replies.delete",
+          "callPath": "communication.replies.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/forum/replies/{replyId}",
+          "auth": "dual-token",
+          "summary": "Delete reply."
+        }
+      ]
+    },
+    {
+      "name": "communication.replies.revisions",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "replies.revisions.list",
+          "callPath": "communication.replies.revisions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/forum/replies/{replyId}/revisions",
+          "auth": "dual-token",
+          "summary": "List reply revisions."
+        }
+      ]
+    },
+    {
+      "name": "communication.reports",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "reports.create",
+          "callPath": "communication.reports.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/forum/reports",
+          "auth": "dual-token",
+          "summary": "Create a report."
+        }
+      ]
+    },
+    {
+      "name": "communication.search",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "search.list",
+          "callPath": "communication.search.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/forum/search",
+          "auth": "dual-token",
+          "summary": "Search forum content."
+        }
+      ]
+    },
+    {
+      "name": "communication.topics",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "topics.list",
+          "callPath": "communication.topics.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/forum/boards/{boardId}/topics",
+          "auth": "dual-token",
+          "summary": "List topics in a board."
+        },
+        {
+          "operationId": "topics.create",
+          "callPath": "communication.topics.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/forum/topics",
+          "auth": "dual-token",
+          "summary": "Create topic."
+        },
+        {
+          "operationId": "topics.retrieve",
+          "callPath": "communication.topics.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/forum/topics/{topicId}",
+          "auth": "dual-token",
+          "summary": "Retrieve topic."
+        },
+        {
+          "operationId": "topics.update",
+          "callPath": "communication.topics.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/forum/topics/{topicId}",
+          "auth": "dual-token",
+          "summary": "Update topic."
+        },
+        {
+          "operationId": "topics.delete",
+          "callPath": "communication.topics.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/forum/topics/{topicId}",
+          "auth": "dual-token",
+          "summary": "Delete topic."
+        }
+      ]
+    },
+    {
+      "name": "communication.topics.replies",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "topics.replies.list",
+          "callPath": "communication.topics.replies.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/forum/topics/{topicId}/replies",
+          "auth": "dual-token",
+          "summary": "List replies for a topic."
+        },
+        {
+          "operationId": "topics.replies.create",
+          "callPath": "communication.topics.replies.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/forum/topics/{topicId}/replies",
+          "auth": "dual-token",
+          "summary": "Create reply."
+        }
+      ]
+    },
+    {
+      "name": "communication.topics.revisions",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "topics.revisions.list",
+          "callPath": "communication.topics.revisions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/forum/topics/{topicId}/revisions",
+          "auth": "dual-token",
+          "summary": "List topic revisions."
+        }
+      ]
+    },
+    {
+      "name": "communication.votes",
+      "tag": "communication",
+      "operations": [
+        {
+          "operationId": "votes.create",
+          "callPath": "communication.votes.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/forum/votes",
+          "auth": "dual-token",
+          "summary": "Create or replace a vote."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-app-sdk",
+      "role": "appbase-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/iam-app-sdk",
+        "rust": "sdkwork-iam-app-sdk"
+      }
+    },
+    {
+      "workspace": "../sdkwork-drive/sdks/sdkwork-drive-app-sdk",
+      "role": "drive-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-drive.app",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork-internal/drive-app-sdk-generated",
+        "rust": "sdkwork-drive-app-sdk-generated"
+      }
+    },
+    {
+      "workspace": "../sdkwork-search/sdks/sdkwork-search-app-sdk",
+      "role": "search-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-search-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/search-app-sdk"
+      }
+    },
+    {
+      "workspace": "../sdkwork-messaging/sdks/sdkwork-messaging-app-sdk",
+      "role": "messaging-app-capability",
+      "required": true,
+      "apiAuthority": "sdkwork-messaging-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {
+        "typescript": "@sdkwork/messaging-app-sdk"
+      }
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/forum-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": []
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node tests/sdk/forum-sdk.test.mjs"
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
